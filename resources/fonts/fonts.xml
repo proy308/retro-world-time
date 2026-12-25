@@ -1,0 +1,15 @@
+<fonts>
+    <font id="timeFont" filename="timefont.fnt" />
+    <font id="labelFont" filename="labelfont.fnt" />
+    <font id="zoneFont" filename="zonefont.fnt" />
+    <font id="valueFont" filename="valuefont.fnt" />
+    <font id="casioDate" filename="casiodate.fnt" />
+    <font id="casioLabel" filename="casiolabel.fnt" />
+    <font id="casioSmall" filename="casiosmall.fnt" />
+    <font id="casioMid" filename="casiomid.fnt" />
+    <font id="casioUnit" filename="casiounit.fnt" />
+    <font id="dsegTime" filename="dsegtime.fnt" />
+    <font id="dsegZone" filename="dsegzone.fnt" />
+    <font id="dsegVal" filename="dsegval.fnt" />
+    <font id="dsegStep" filename="dsegstep.fnt" />
+</fonts>

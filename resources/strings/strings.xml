@@ -1,0 +1,10 @@
+<strings>
+    <string id="AppName">Athlete OS</string>
+    <string id="ZoneGroupTitle">World time zones</string>
+    <string id="Zone1LabelTitle">Zone 1 label</string>
+    <string id="Zone2LabelTitle">Zone 2 label</string>
+    <string id="Zone3LabelTitle">Zone 3 label</string>
+    <string id="Zone4LabelTitle">Zone 4 label</string>
+    <string id="OffsetTitle">Offset from UTC, minutes (240 = UTC+4, 330 = UTC+5:30)</string>
+    <string id="OffsetAutoTitle">Offset from UTC, minutes, or -999 for Melbourne auto DST</string>
+</strings>

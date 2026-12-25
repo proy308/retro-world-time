@@ -1,0 +1,10 @@
+<properties>
+    <property id="zone1Label" type="string">DXB</property>
+    <property id="zone1OffsetMin" type="number">240</property>
+    <property id="zone2Label" type="string">DEL</property>
+    <property id="zone2OffsetMin" type="number">330</property>
+    <property id="zone3Label" type="string">SIN</property>
+    <property id="zone3OffsetMin" type="number">480</property>
+    <property id="zone4Label" type="string">MEL</property>
+    <property id="zone4OffsetMin" type="number">-999</property>
+</properties>

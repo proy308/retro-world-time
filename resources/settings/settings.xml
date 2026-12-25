@@ -1,0 +1,28 @@
+<settings>
+    <group id="zonesGroup" title="@Strings.ZoneGroupTitle">
+        <setting propertyKey="@Properties.zone1Label" title="@Strings.Zone1LabelTitle">
+            <settingConfig type="alphaNumeric" maxLength="5" required="true" />
+        </setting>
+        <setting propertyKey="@Properties.zone1OffsetMin" title="@Strings.OffsetTitle">
+            <settingConfig type="numeric" required="true" />
+        </setting>
+        <setting propertyKey="@Properties.zone2Label" title="@Strings.Zone2LabelTitle">
+            <settingConfig type="alphaNumeric" maxLength="5" required="true" />
+        </setting>
+        <setting propertyKey="@Properties.zone2OffsetMin" title="@Strings.OffsetTitle">
+            <settingConfig type="numeric" required="true" />
+        </setting>
+        <setting propertyKey="@Properties.zone3Label" title="@Strings.Zone3LabelTitle">
+            <settingConfig type="alphaNumeric" maxLength="5" required="true" />
+        </setting>
+        <setting propertyKey="@Properties.zone3OffsetMin" title="@Strings.OffsetTitle">
+            <settingConfig type="numeric" required="true" />
+        </setting>
+        <setting propertyKey="@Properties.zone4Label" title="@Strings.Zone4LabelTitle">
+            <settingConfig type="alphaNumeric" maxLength="5" required="true" />
+        </setting>
+        <setting propertyKey="@Properties.zone4OffsetMin" title="@Strings.OffsetAutoTitle">
+            <settingConfig type="numeric" required="true" />
+        </setting>
+    </group>
+</settings>
