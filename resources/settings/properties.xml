@@ -6,5 +6,6 @@
     <property id="zone3Label" type="string">SIN</property>
     <property id="zone3OffsetMin" type="number">480</property>
     <property id="zone4Label" type="string">MEL</property>
-    <property id="zone4OffsetMin" type="number">-999</property>
+    <property id="zone4AutoDst" type="boolean">true</property>
+    <property id="zone4OffsetMin" type="number">600</property>
 </properties>

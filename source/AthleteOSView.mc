@@ -117,6 +117,26 @@ class AthleteOSView extends WatchUi.WatchFace {
         return def;
     }
 
+    function propBool(key as String, def as Boolean) as Boolean {
+        try {
+            var v = Application.Properties.getValue(key);
+            if (v instanceof Boolean) {
+                return v as Boolean;
+            }
+        } catch (e) {
+        }
+        return def;
+    }
+
+    // Offsets are clamped to the real-world range, UTC-12 to UTC+14,
+    // so a mistyped phone entry cannot produce garbage zone times.
+    function propOffset(key as String, def as Number) as Number {
+        var v = propNum(key, def);
+        if (v < -720) { v = -720; }
+        if (v > 840) { v = 840; }
+        return v;
+    }
+
     function zoneLabel(key as String, def as String) as String {
         var t = propStr(key, def).toUpper();
         if (t.length() > 5) { t = t.substring(0, 5) as String; }
@@ -442,11 +462,12 @@ class AthleteOSView extends WatchUi.WatchFace {
         // Zones: blue printed labels, segmented times, thin dividers
         var labels = [zoneLabel("zone1Label", "DXB"), zoneLabel("zone2Label", "DEL"),
                       zoneLabel("zone3Label", "SIN"), zoneLabel("zone4Label", "MEL")];
-        var z4 = propNum("zone4OffsetMin", -999);
-        var offsets = [propNum("zone1OffsetMin", 240) * 60,
-                       propNum("zone2OffsetMin", 330) * 60,
-                       propNum("zone3OffsetMin", 480) * 60,
-                       (z4 == -999) ? melbourneOffset(now.value()) : z4 * 60];
+        var z4 = propOffset("zone4OffsetMin", 600);
+        var z4Auto = propBool("zone4AutoDst", true) || propNum("zone4OffsetMin", 600) == -999;
+        var offsets = [propOffset("zone1OffsetMin", 240) * 60,
+                       propOffset("zone2OffsetMin", 330) * 60,
+                       propOffset("zone3OffsetMin", 480) * 60,
+                       z4Auto ? melbourneOffset(now.value()) : z4 * 60];
         var colW = 84;
         var col0 = 40 + colW / 2;
         for (var i = 0; i < 4; i++) {

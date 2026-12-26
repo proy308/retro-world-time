@@ -21,7 +21,10 @@
         <setting propertyKey="@Properties.zone4Label" title="@Strings.Zone4LabelTitle">
             <settingConfig type="alphaNumeric" maxLength="5" required="true" />
         </setting>
-        <setting propertyKey="@Properties.zone4OffsetMin" title="@Strings.OffsetAutoTitle">
+        <setting propertyKey="@Properties.zone4AutoDst" title="@Strings.Zone4AutoTitle">
+            <settingConfig type="boolean" />
+        </setting>
+        <setting propertyKey="@Properties.zone4OffsetMin" title="@Strings.OffsetTitle">
             <settingConfig type="numeric" required="true" />
         </setting>
     </group>
