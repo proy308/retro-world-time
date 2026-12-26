@@ -493,17 +493,28 @@ class AthleteOSView extends WatchUi.WatchFace {
         dc.setPenWidth(2);
         dc.drawLine(56, 322, 360, 322);
 
-        // Bottom row: temperature + unit + weather icon, steps right
+        // Bottom row: temperature + unit + weather icon, steps right.
+        // The temperature starts at the chord-safe inset for this row:
+        // the glyph box is vertically centred on 351, so its bottom
+        // edge is the binding constraint on a round screen. A fixed
+        // x of 60 clipped the digit's lower left (photo, 26 Dec).
         var tempStr = hasTemp ? temp.toNumber().toString() : "--";
+        var halfRow = dc.getFontHeight(_dsegVal) / 2.0;
+        var edgeDy = (351 + halfRow) - cx;
+        if (edgeDy < 0) { edgeDy = -edgeDy; }
+        var edgeIn = cx * cx - edgeDy * edgeDy;
+        var edgeHalf = (edgeIn > 0) ? Math.sqrt(edgeIn) : 0.0;
+        var tempX = (cx - edgeHalf + 6).toNumber();
+        if (tempX < 60) { tempX = 60; }
         dc.setColor(INK, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(60, 351, _dsegVal, tempStr,
+        dc.drawText(tempX, 351, _dsegVal, tempStr,
                     Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
         var tempW = dc.getTextWidthInPixels(tempStr, _dsegVal);
         dc.setColor(INK, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(60 + tempW + 6, 342, _casioUnit, "°C",
+        dc.drawText(tempX + tempW + 6, 342, _casioUnit, "°C",
                     Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
         var unitW = dc.getTextWidthInPixels("°C", _casioUnit);
-        var iconCx = 60 + tempW + 6 + unitW + 24;
+        var iconCx = tempX + tempW + 6 + unitW + 24;
         if (iconCx > 182) { iconCx = 182; }
         drawCasioIcon(dc, iconCx, 351, condition, 68);
 
