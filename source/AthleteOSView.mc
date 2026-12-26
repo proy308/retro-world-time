@@ -490,10 +490,15 @@ class AthleteOSView extends WatchUi.WatchFace {
         dc.setPenWidth(1);
         dc.drawLine(cx, 326, cx, 372);
 
-        var stepsStr = withCommas(steps);
-        stepsStr = stepsStr.substring(0, stepsStr.find(",")) + "." +
-                   stepsStr.substring(stepsStr.find(",") + 1, stepsStr.length());
-        if (steps < 1000) { stepsStr = steps.toString(); }
+        var stepsStr = steps.toString();
+        if (steps >= 1000) {
+            var cs = withCommas(steps);
+            var ci = cs.find(",");
+            if (ci != null) {
+                stepsStr = cs.substring(0, ci) + "." +
+                           cs.substring(ci + 1, cs.length());
+            }
+        }
         dc.setColor(INK, Graphics.COLOR_TRANSPARENT);
         dc.drawText(336, 351, _dsegStep, stepsStr,
                     Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
