@@ -24,6 +24,7 @@ class AthleteOSView extends WatchUi.WatchFace {
     const LCD = 0xC9D2C0;
     const GHOST = 0xBCC6B4;
     const BLUE = 0x5BAAFF;
+    const RED = 0xFF3B30;
     const GREYLINE = 0x8C968A;
 
     var _lowPower as Boolean = false;
@@ -477,7 +478,16 @@ class AthleteOSView extends WatchUi.WatchFace {
                         Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             var z = Time.Gregorian.utcInfo(new Time.Moment(now.value() + offsets[i]),
                                            Time.FORMAT_SHORT);
-            var zStr = pad2(z.hour) + pad2(z.min);
+            // PM in a zone is marked by a red underline under its label.
+            if (z.hour >= 12) {
+                var labelW = dc.getTextWidthInPixels(labels[i] as String, _casioLabel);
+                var ulY = 254 + dc.getFontHeight(_casioLabel) / 2 + 2;
+                dc.setColor(RED, Graphics.COLOR_TRANSPARENT);
+                dc.setPenWidth(2);
+                dc.drawLine(x - labelW / 2, ulY, x + labelW / 2, ulY);
+            }
+            var h12 = ((z.hour + 11) % 12) + 1;
+            var zStr = h12.toString() + ":" + pad2(z.min);
             dc.setColor(INK, Graphics.COLOR_TRANSPARENT);
             dc.drawText(x, 294, _dsegZone, zStr,
                         Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
@@ -506,16 +516,25 @@ class AthleteOSView extends WatchUi.WatchFace {
         var edgeHalf = (edgeIn > 0) ? Math.sqrt(edgeIn) : 0.0;
         var tempX = (cx - edgeHalf + 6).toNumber();
         if (tempX < 60) { tempX = 60; }
+        // The temperature, unit and icon are laid out as one group.
+        // If a minus sign widens the group past the icon's usual spot,
+        // the whole group shifts left together, so the unit can never
+        // be pushed into the icon (photo, 2 Jan).
+        var tempW = dc.getTextWidthInPixels(tempStr, _dsegVal);
+        var unitW = dc.getTextWidthInPixels("°C", _casioUnit);
+        var iconCx = tempX + tempW + 6 + unitW + 24;
+        if (iconCx > 182) {
+            tempX -= iconCx - 182;
+            if (tempX < 44) { tempX = 44; }
+            iconCx = tempX + tempW + 6 + unitW + 24;
+            if (iconCx > 190) { iconCx = 190; }
+        }
         dc.setColor(INK, Graphics.COLOR_TRANSPARENT);
         dc.drawText(tempX, 351, _dsegVal, tempStr,
                     Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
-        var tempW = dc.getTextWidthInPixels(tempStr, _dsegVal);
         dc.setColor(INK, Graphics.COLOR_TRANSPARENT);
         dc.drawText(tempX + tempW + 6, 342, _casioUnit, "°C",
                     Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
-        var unitW = dc.getTextWidthInPixels("°C", _casioUnit);
-        var iconCx = tempX + tempW + 6 + unitW + 24;
-        if (iconCx > 182) { iconCx = 182; }
         drawCasioIcon(dc, iconCx, 351, condition, 68);
 
         dc.setColor(GREYLINE, Graphics.COLOR_TRANSPARENT);
